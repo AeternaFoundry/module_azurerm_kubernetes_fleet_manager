@@ -12,5 +12,15 @@ resource "azurerm_kubernetes_fleet_manager" "kubernetes_fleet_managers" {
       dns_prefix = hub_profile.value.dns_prefix
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
